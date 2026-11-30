@@ -2,13 +2,13 @@
 
 A complete Retrieval-Augmented Generation (RAG) pipeline built in plain Python, without LangChain or LlamaIndex. It answers questions about your own PDF documents and cites the file and page each answer came from.
 
-I built this to understand what every step of a RAG system does before using a framework that hides them.
+This project explores what every step of a RAG system does before using a framework that hides those details.
 
 ## How it works
 
-```
+```text
 PDFs -> load -> chunk -> embed -> store (pgvector)
-                                        |
+                                         |
 question -> embed -> retrieve top chunks -> LLM -> answer with sources
 ```
 
@@ -42,7 +42,7 @@ Everything runs locally. No API keys are needed.
 ### Setup
 
 ```bash
-git clone https://github.com/gecher/rag-from-scratch.git
+git clone https://github.com/darshan-0206/rag-from-scratch.git
 cd rag-from-scratch
 
 python -m venv .venv
@@ -93,7 +93,7 @@ Run `store.py` again whenever you add or change documents. The first run of each
 
 Tested with a 20-page software requirements specification. Retrieval for a broad question returned the conclusion and the introduction first, which are the best sources for an overview:
 
-```
+```text
 Question: tell me about Project getacher
 
 [1] Software_Requirements_Specification_for_Project_getacher_Autonomous.pdf page 20 (similarity 0.666)
@@ -103,13 +103,13 @@ Question: tell me about Project getacher
 
 Example answer from `ask.py`:
 
-```
+```text
 TODO: paste one real question and answer from ask.py here
 ```
 
 ## Design decisions
 
-- **No framework.** Every step is a small function I wrote, so nothing is hidden.
+- **No framework.** Every step is a small function, so nothing is hidden.
 - **pgvector instead of a dedicated vector database.** PostgreSQL is already used in most real systems, and one database for both data and vectors keeps things simple.
 - **Page-level metadata on every chunk.** The source file and page travel with the text through the whole pipeline, which makes citations possible.
 - **Strict system prompt.** The model is told to answer only from the retrieved context and to say so when the answer is not there. This reduces invented answers.
@@ -134,4 +134,5 @@ These are planned for the follow-up project:
 
 ## Author
 
-Getacher Ashebir Yimer ([@gecher](https://github.com/gecher))
+**Darshan Reddy**  
+[@darshan-0206](https://github.com/darshan-0206)
